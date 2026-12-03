@@ -3,178 +3,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PrintForge Designs</title>
+<title>ToolForge Hub</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
 }
 
 body{
-  font-family: Arial, sans-serif;
-  background:#f4f4f4;
-  color:#222;
+background:#0f172a;
+color:white;
 }
 
 header{
-  background:#111;
-  color:white;
-  padding:20px;
+padding:30px;
+text-align:center;
+background:#1e293b;
 }
 
-nav{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  max-width:1200px;
-  margin:auto;
-}
-
-.logo{
-  font-size:28px;
-  font-weight:bold;
-}
-
-.hero{
-  text-align:center;
-  padding:80px 20px;
-  background:white;
-}
-
-.hero h1{
-  font-size:56px;
-}
-
-.hero p{
-  margin-top:20px;
-  font-size:22px;
-  color:#666;
-}
-
-.btn{
-  display:inline-block;
-  background:#ff6b00;
-  color:white;
-  padding:15px 30px;
-  text-decoration:none;
-  border-radius:8px;
-  margin-top:25px;
+header h1{
+font-size:2.5rem;
 }
 
 .container{
-  max-width:1200px;
-  margin:auto;
-  padding:40px 20px;
-}
-
-.products{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:20px;
+max-width:1000px;
+margin:auto;
+padding:20px;
 }
 
 .card{
-  background:white;
-  border-radius:10px;
-  padding:20px;
-  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+background:#1e293b;
+padding:20px;
+margin:20px 0;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,.3);
 }
 
-.price{
-  color:#ff6b00;
-  font-size:24px;
-  margin-top:15px;
+button{
+margin-top:10px;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#38bdf8;
+color:white;
+font-size:1rem;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+.result{
+margin-top:10px;
+font-size:1.1rem;
+font-weight:bold;
+color:#facc15;
+}
+
+.timer{
+font-size:2rem;
+margin:15px 0;
 }
 
 footer{
-  background:#111;
-  color:white;
-  text-align:center;
-  padding:30px;
-  margin-top:50px;
+text-align:center;
+padding:20px;
+background:#1e293b;
+margin-top:30px;
 }
 </style>
-
 </head>
+
 <body>
 
 <header>
-<nav>
-<div class="logo">PrintForge Designs</div>
-<div>3D Printing Files</div>
-</nav>
+<h1>ToolForge Hub</h1>
+<p>Fun tools, generators and productivity apps</p>
 </header>
 
-<section class="hero">
-<h1>Professional STL Files</h1>
-<p>3D printing files for makers, workshops and home organisation.</p>
-<a href="#shop" class="btn">Browse Products</a>
-</section>
-
-<section class="container" id="shop">
-
-<h2>Featured Products</h2>
-<br>
-
-<div class="products">
+<div class="container">
 
 <div class="card">
-<h3>Universal Cable Clip Pack</h3>
-<p>Parametric cable clips for multiple wire sizes.</p>
-<div class="price">£4.99</div>
+<h2>Minecraft Build Generator</h2>
+<button onclick="minecraftIdea()">Generate Build</button>
+<div class="result" id="minecraftResult"></div>
 </div>
 
 <div class="card">
-<h3>Cable Dock Collection</h3>
-<p>Keep charging cables organised and accessible.</p>
-<div class="price">£6.99</div>
+<h2>Roblox Game Generator</h2>
+<button onclick="robloxIdea()">Generate Game</button>
+<div class="result" id="robloxResult"></div>
 </div>
 
 <div class="card">
-<h3>Desk Edge Holder</h3>
-<p>Support-free print for routing cables neatly.</p>
-<div class="price">£4.99</div>
+<h2>Money Making Ideas</h2>
+<button onclick="moneyIdea()">Generate Idea</button>
+<div class="result" id="moneyResult"></div>
 </div>
 
 <div class="card">
-<h3>Cable Comb Set</h3>
-<p>Perfect for PC and networking cable management.</p>
-<div class="price">£4.99</div>
+<h2>Study Timer</h2>
+<div class="timer" id="timer">25:00</div>
+<button onclick="startTimer()">Start</button>
+<button onclick="resetTimer()">Reset</button>
 </div>
 
 <div class="card">
-<h3>Workshop Bundle</h3>
-<p>Complete cable-management collection.</p>
-<div class="price">£19.99</div>
-</div>
-
-<div class="card">
-<h3>Commercial Licence</h3>
-<p>Sell physical prints created from our designs.</p>
-<div class="price">£49.99</div>
+<h2>Advert Space</h2>
+<p>Add Google AdSense here later.</p>
 </div>
 
 </div>
-
-</section>
-
-<section class="container">
-<h2>Why PrintForge?</h2>
-<br>
-<ul>
-<li>Instant digital downloads</li>
-<li>Easy-to-print models</li>
-<li>Designed for FDM printers</li>
-<li>Practical organisation solutions</li>
-<li>Commercial licences available</li>
-</ul>
-</section>
 
 <footer>
-© PrintForge Designs
+<p>© 2026 ToolForge Hub</p>
 </footer>
+
+<script>
+
+const minecraftBuilds = [
+"Medieval Castle",
+"Mountain Base",
+"Sky Island",
+"Pirate Port",
+"Wizard Tower",
+"Underground City",
+"Dragon Sanctuary",
+"Floating Village",
+"Massive Aquarium",
+"Fantasy Kingdom"
+];
+
+const robloxGames = [
+"Zombie Survival",
+"Tycoon Simulator",
+"Dragon Adventure",
+"Space Mining",
+"Superhero Battles",
+"Pet Collection Game",
+"Racing Challenge",
+"Theme Park Builder",
+"Dungeon Explorer",
+"Island Survival"
+];
+
+const moneyIdeas = [
+"Wash cars",
+"Dog walking",
+"Garden work",
+"Sell old games",
+"Build websites",
+"Help neighbours",
+"Tech support",
+"Tutoring",
+"Babysitting helper",
+"Birthday party helper"
+];
+
+function minecraftIdea(){
+document.getElementById("minecraftResult").innerText =
+minecraftBuilds[Math.floor(Math.random()*minecraftBuilds.length)];
+}
+
+function robloxIdea(){
+document.getElementById("robloxResult").innerText =
+robloxGames[Math.floor(Math.random()*robloxGames.length)];
+}
+
+function moneyIdea(){
+document.getElementById("moneyResult").innerText =
+moneyIdeas[Math.floor(Math.random()*moneyIdeas.length)];
+}
+
+let totalTime = 1500;
+let timerInterval;
+
+function startTimer(){
+
+clearInterval(timerInterval);
+
+timerInterval = setInterval(()=>{
+
+if(totalTime <= 0){
+clearInterval(timerInterval);
+alert("Well done!");
+return;
+}
+
+totalTime--;
+
+let mins = Math.floor(totalTime/60);
+let secs = totalTime%60;
+
+document.getElementById("timer").innerText =
+`${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+
+},1000);
+}
+
+function resetTimer(){
+clearInterval(timerInterval);
+totalTime=1500;
+document.getElementById("timer").innerText="25:00";
+}
+
+</script>
 
 </body>
 </html>
