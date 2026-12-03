@@ -4,12 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ToolForge Hub</title>
+
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTC4G39C"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
 </script>
+
+<style>
+/* Your existing CSS here */
+</style>
+
+</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolForge Hub</title>
+
 <style>
 *{
 margin:0;
@@ -24,61 +35,77 @@ color:white;
 }
 
 header{
-padding:30px;
-text-align:center;
 background:#1e293b;
+padding:35px;
+text-align:center;
 }
 
 header h1{
-font-size:2.5rem;
+font-size:2.8rem;
+margin-bottom:10px;
 }
 
 .container{
-max-width:1000px;
+max-width:1100px;
 margin:auto;
 padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
 }
 
 .card{
 background:#1e293b;
 padding:20px;
-margin:20px 0;
 border-radius:15px;
 box-shadow:0 0 15px rgba(0,0,0,.3);
 }
 
+.card h2{
+margin-bottom:15px;
+}
+
 button{
-margin-top:10px;
-padding:10px 20px;
+background:#38bdf8;
 border:none;
+padding:10px 15px;
+color:white;
 border-radius:8px;
 cursor:pointer;
-background:#38bdf8;
-color:white;
 font-size:1rem;
+margin-top:10px;
 }
 
 button:hover{
 background:#0ea5e9;
 }
 
+input{
+width:100%;
+padding:10px;
+margin-top:8px;
+margin-bottom:8px;
+border:none;
+border-radius:8px;
+}
+
 .result{
 margin-top:10px;
-font-size:1.1rem;
 font-weight:bold;
 color:#facc15;
+min-height:25px;
 }
 
 .timer{
 font-size:2rem;
-margin:15px 0;
+margin:10px 0;
 }
 
 footer{
-text-align:center;
+margin-top:25px;
 padding:20px;
+text-align:center;
 background:#1e293b;
-margin-top:30px;
 }
 </style>
 </head>
@@ -87,34 +114,82 @@ margin-top:30px;
 
 <header>
 <h1>ToolForge Hub</h1>
-<p>Fun tools, generators and productivity apps</p>
+<p>Gaming, Study and Creator Tools</p>
 </header>
 
 <div class="container">
 
 <div class="card">
 <h2>Minecraft Build Generator</h2>
-<button onclick="minecraftIdea()">Generate Build</button>
+<button onclick="minecraftIdea()">Generate</button>
 <div class="result" id="minecraftResult"></div>
 </div>
 
 <div class="card">
-<h2>Roblox Game Generator</h2>
-<button onclick="robloxIdea()">Generate Game</button>
-<div class="result" id="robloxResult"></div>
+<h2>Minecraft XP Calculator</h2>
+<input type="number" id="xpLevel" placeholder="Enter Level">
+<button onclick="calcXP()">Calculate</button>
+<div class="result" id="xpResult"></div>
 </div>
 
 <div class="card">
-<h2>Money Making Ideas</h2>
-<button onclick="moneyIdea()">Generate Idea</button>
-<div class="result" id="moneyResult"></div>
+<h2>Roblox Username Generator</h2>
+<button onclick="generateUsername()">Generate</button>
+<div class="result" id="usernameResult"></div>
+</div>
+
+<div class="card">
+<h2>Roblox Game Name Generator</h2>
+<button onclick="generateGameName()">Generate</button>
+<div class="result" id="gameResult"></div>
+</div>
+
+<div class="card">
+<h2>GCSE Grade Calculator</h2>
+<input type="number" id="gcsePercent" placeholder="Percentage">
+<button onclick="calcGCSE()">Calculate</button>
+<div class="result" id="gcseResult"></div>
+</div>
+
+<div class="card">
+<h2>3D Print Filament Calculator</h2>
+<input type="number" id="filamentWeight" placeholder="Weight Used (g)">
+<input type="number" id="spoolCost" placeholder="Spool Cost (£)">
+<button onclick="calcFilament()">Calculate</button>
+<div class="result" id="filamentResult"></div>
 </div>
 
 <div class="card">
 <h2>Study Timer</h2>
-<div class="timer" id="timer">25:00</div>
+<div id="timer" class="timer">25:00</div>
 <button onclick="startTimer()">Start</button>
 <button onclick="resetTimer()">Reset</button>
+</div>
+
+<div class="card">
+<h2>Money Making Idea</h2>
+<button onclick="moneyIdea()">Generate</button>
+<div class="result" id="moneyResult"></div>
+</div>
+
+<div class="card">
+<h2>Revision Subject Picker</h2>
+<button onclick="pickSubject()">Pick Subject</button>
+<div class="result" id="subjectResult"></div>
+</div>
+
+<div class="card">
+<h2>Random Number Generator</h2>
+<input type="number" id="minNum" placeholder="Minimum">
+<input type="number" id="maxNum" placeholder="Maximum">
+<button onclick="randomNumber()">Generate</button>
+<div class="result" id="numberResult"></div>
+</div>
+
+<div class="card">
+<h2>Coin Flip</h2>
+<button onclick="flipCoin()">Flip Coin</button>
+<div class="result" id="coinResult"></div>
 </div>
 
 <div class="card">
@@ -125,95 +200,201 @@ margin-top:30px;
 </div>
 
 <footer>
-<p>© 2026 ToolForge Hub</p>
+© ToolForge Hub
 </footer>
 
 <script>
 
-const minecraftBuilds = [
+const minecraftBuilds=[
 "Medieval Castle",
-"Mountain Base",
-"Sky Island",
-"Pirate Port",
+"Dragon Lair",
+"Mountain Kingdom",
+"Pirate Harbour",
+"Sky Base",
 "Wizard Tower",
 "Underground City",
-"Dragon Sanctuary",
-"Floating Village",
+"Fantasy Village",
 "Massive Aquarium",
-"Fantasy Kingdom"
-];
-
-const robloxGames = [
-"Zombie Survival",
-"Tycoon Simulator",
-"Dragon Adventure",
-"Space Mining",
-"Superhero Battles",
-"Pet Collection Game",
-"Racing Challenge",
-"Theme Park Builder",
-"Dungeon Explorer",
-"Island Survival"
-];
-
-const moneyIdeas = [
-"Wash cars",
-"Dog walking",
-"Garden work",
-"Sell old games",
-"Build websites",
-"Help neighbours",
-"Tech support",
-"Tutoring",
-"Babysitting helper",
-"Birthday party helper"
+"Jungle Temple"
 ];
 
 function minecraftIdea(){
-document.getElementById("minecraftResult").innerText =
+document.getElementById("minecraftResult").innerText=
 minecraftBuilds[Math.floor(Math.random()*minecraftBuilds.length)];
 }
 
-function robloxIdea(){
-document.getElementById("robloxResult").innerText =
+function calcXP(){
+let level=Number(document.getElementById("xpLevel").value);
+document.getElementById("xpResult").innerText=
+"Approx XP: "+(level*level*5);
+}
+
+const firstWords=[
+"Epic","Mega","Shadow",
+"Dark","Ultra","Pixel",
+"Fire","Frost","Neon"
+];
+
+const secondWords=[
+"Gamer","Builder",
+"Dragon","Knight",
+"Master","Legend",
+"Fox","Wolf"
+];
+
+function generateUsername(){
+
+let username=
+firstWords[Math.floor(Math.random()*firstWords.length)]
++
+secondWords[Math.floor(Math.random()*secondWords.length)]
++
+Math.floor(Math.random()*999);
+
+document.getElementById("usernameResult").innerText=username;
+
+}
+
+const robloxGames=[
+"Pet Empire",
+"Dragon Tycoon",
+"Space Mining",
+"Mega Obby",
+"Zombie Escape",
+"Dungeon Quest",
+"Island Survival",
+"Super Simulator"
+];
+
+function generateGameName(){
+document.getElementById("gameResult").innerText=
 robloxGames[Math.floor(Math.random()*robloxGames.length)];
 }
 
-function moneyIdea(){
-document.getElementById("moneyResult").innerText =
-moneyIdeas[Math.floor(Math.random()*moneyIdeas.length)];
+function calcGCSE(){
+
+let p=Number(document.getElementById("gcsePercent").value);
+
+let grade="";
+
+if(p>=90) grade="9";
+else if(p>=80) grade="8";
+else if(p>=70) grade="7";
+else if(p>=60) grade="6";
+else if(p>=50) grade="5";
+else if(p>=40) grade="4";
+else grade="Below Grade 4";
+
+document.getElementById("gcseResult").innerText=
+"Estimated Grade: "+grade;
+
 }
 
-let totalTime = 1500;
-let timerInterval;
+function calcFilament(){
+
+let weight=
+Number(document.getElementById("filamentWeight").value);
+
+let cost=
+Number(document.getElementById("spoolCost").value);
+
+let result=(weight/1000)*cost;
+
+document.getElementById("filamentResult").innerText=
+"Print Cost: £"+result.toFixed(2);
+}
+
+let totalTime=1500;
+let interval;
 
 function startTimer(){
 
-clearInterval(timerInterval);
+clearInterval(interval);
 
-timerInterval = setInterval(()=>{
+interval=setInterval(()=>{
 
-if(totalTime <= 0){
-clearInterval(timerInterval);
-alert("Well done!");
+if(totalTime<=0){
+clearInterval(interval);
+alert("Session Complete!");
 return;
 }
 
 totalTime--;
 
-let mins = Math.floor(totalTime/60);
-let secs = totalTime%60;
+let mins=Math.floor(totalTime/60);
+let secs=totalTime%60;
 
-document.getElementById("timer").innerText =
-`${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+document.getElementById("timer").innerText=
+String(mins).padStart(2,'0')+":"+
+String(secs).padStart(2,'0');
 
 },1000);
+
 }
 
 function resetTimer(){
-clearInterval(timerInterval);
+
+clearInterval(interval);
+
 totalTime=1500;
+
 document.getElementById("timer").innerText="25:00";
+
+}
+
+const moneyIdeas=[
+"Car Washing",
+"Dog Walking",
+"Garden Help",
+"Tech Help",
+"Sell Old Games",
+"Build Websites",
+"Neighbour Jobs",
+"Tutoring",
+"Bike Cleaning"
+];
+
+function moneyIdea(){
+
+document.getElementById("moneyResult").innerText=
+moneyIdeas[Math.floor(Math.random()*moneyIdeas.length)];
+
+}
+
+const subjects=[
+"Maths",
+"English",
+"Science",
+"History",
+"Geography",
+"Computer Science",
+"French",
+"Spanish"
+];
+
+function pickSubject(){
+
+document.getElementById("subjectResult").innerText=
+subjects[Math.floor(Math.random()*subjects.length)];
+
+}
+
+function randomNumber(){
+
+let min=Number(document.getElementById("minNum").value);
+let max=Number(document.getElementById("maxNum").value);
+
+let num=Math.floor(Math.random()*(max-min+1))+min;
+
+document.getElementById("numberResult").innerText=num;
+
+}
+
+function flipCoin(){
+
+document.getElementById("coinResult").innerText=
+Math.random()<0.5 ? "Heads" : "Tails";
+
 }
 
 </script>
