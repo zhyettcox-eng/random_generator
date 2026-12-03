@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolForge Hub</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+padding:30px;
+text-align:center;
+background:#1e293b;
+}
+
+header h1{
+font-size:2.5rem;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+margin:20px 0;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#38bdf8;
+color:white;
+font-size:1rem;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+.result{
+margin-top:10px;
+font-size:1.1rem;
+font-weight:bold;
+color:#facc15;
+}
+
+.timer{
+font-size:2rem;
+margin:15px 0;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#1e293b;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ToolForge Hub</h1>
+<p>Fun tools, generators and productivity apps</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Minecraft Build Generator</h2>
+<button onclick="minecraftIdea()">Generate Build</button>
+<div class="result" id="minecraftResult"></div>
+</div>
+
+<div class="card">
+<h2>Roblox Game Generator</h2>
+<button onclick="robloxIdea()">Generate Game</button>
+<div class="result" id="robloxResult"></div>
+</div>
+
+<div class="card">
+<h2>Money Making Ideas</h2>
+<button onclick="moneyIdea()">Generate Idea</button>
+<div class="result" id="moneyResult"></div>
+</div>
+
+<div class="card">
+<h2>Study Timer</h2>
+<div class="timer" id="timer">25:00</div>
+<button onclick="startTimer()">Start</button>
+<button onclick="resetTimer()">Reset</button>
+</div>
+
+<div class="card">
+<h2>Advert Space</h2>
+<p>Add Google AdSense here later.</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 ToolForge Hub</p>
+</footer>
+
+<script>
+
+const minecraftBuilds = [
+"Medieval Castle",
+"Mountain Base",
+"Sky Island",
+"Pirate Port",
+"Wizard Tower",
+"Underground City",
+"Dragon Sanctuary",
+"Floating Village",
+"Massive Aquarium",
+"Fantasy Kingdom"
+];
+
+const robloxGames = [
+"Zombie Survival",
+"Tycoon Simulator",
+"Dragon Adventure",
+"Space Mining",
+"Superhero Battles",
+"Pet Collection Game",
+"Racing Challenge",
+"Theme Park Builder",
+"Dungeon Explorer",
+"Island Survival"
+];
+
+const moneyIdeas = [
+"Wash cars",
+"Dog walking",
+"Garden work",
+"Sell old games",
+"Build websites",
+"Help neighbours",
+"Tech support",
+"Tutoring",
+"Babysitting helper",
+"Birthday party helper"
+];
+
+function minecraftIdea(){
+document.getElementById("minecraftResult").innerText =
+minecraftBuilds[Math.floor(Math.random()*minecraftBuilds.length)];
+}
+
+function robloxIdea(){
+document.getElementById("robloxResult").innerText =
+robloxGames[Math.floor(Math.random()*robloxGames.length)];
+}
+
+function moneyIdea(){
+document.getElementById("moneyResult").innerText =
+moneyIdeas[Math.floor(Math.random()*moneyIdeas.length)];
+}
+
+let totalTime = 1500;
+let timerInterval;
+
+function startTimer(){
+
+clearInterval(timerInterval);
+
+timerInterval = setInterval(()=>{
+
+if(totalTime <= 0){
+clearInterval(timerInterval);
+alert("Well done!");
+return;
+}
+
+totalTime--;
+
+let mins = Math.floor(totalTime/60);
+let secs = totalTime%60;
+
+document.getElementById("timer").innerText =
+`${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+
+},1000);
+}
+
+function resetTimer(){
+clearInterval(timerInterval);
+totalTime=1500;
+document.getElementById("timer").innerText="25:00";
+}
+
+</script>
+
+</body>
+</html>
